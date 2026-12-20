@@ -1,0 +1,742 @@
+<!doctype html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prism — The 5D video cube</title>
+<meta name="description" content="Six faces. 393,216 moving tiles. Zoom into a film and let one of its tiles become the next cube.">
+<meta name="theme-color" content="#070b13">
+<meta property="og:title" content="PRISM — The 5D video cube">
+<meta property="og:image" content="https://gokayfem.github.io/hyper/cube/cover.jpg">
+<link rel="icon" href="data:,">
+<style>* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  color-scheme: dark;
+  --fg: #f7f8fb;
+  --hint: #b6bfcc;
+  --accent: #caff80;
+  --panel: rgba(13, 18, 27, 0.87);
+  --line: #d9edff26;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #070910;
+  color: var(--fg);
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+input {
+  pointer-events: auto;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 19px;
+  height: 42px;
+  white-space: nowrap;
+  transition: background 0.18s;
+}
+button:hover {
+  background: #eeffff18;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+button:active {
+  transform: scale(0.97);
+}
+svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+.solid {
+  fill: currentColor;
+  stroke: none;
+}
+canvas,
+#hud,
+#load {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+canvas {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+body:not(.cinema) canvas {
+  height: calc(100% - 94px);
+  mask-image: linear-gradient(#000 92%, transparent);
+}
+body.inspect:not(.cinema) canvas {
+  mask-image: linear-gradient(#000 89%, transparent);
+}
+canvas:active {
+  cursor: grabbing;
+}
+#hud,
+#load {
+  pointer-events: none;
+}
+#load {
+  z-index: 5;
+  background: #080c14 url(cover.jpg) center / cover no-repeat;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  transition: opacity 0.5s;
+}
+#load > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #080c14c9;
+  backdrop-filter: blur(16px);
+}
+#load h1 {
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: 9px;
+  margin: 0 0 24px 9px;
+}
+#load p {
+  font-size: 13px;
+  color: var(--hint);
+  line-height: 1.5;
+  max-width: 310px;
+}
+#load a {
+  pointer-events: auto;
+  color: var(--accent);
+}
+#line {
+  background: #ffffff2b;
+  width: 178px;
+  height: 2px;
+}
+#line i {
+  display: block;
+  width: 0%;
+  background: var(--accent);
+  height: 100%;
+  transition: width 0.3s;
+}
+#load.gone {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s,
+    visibility 0s 0.42s;
+}
+header,
+.brand,
+.actions,
+#controls,
+.bar,
+.rail > div,
+.readout,
+#cinema,
+#magnify {
+  display: flex;
+  align-items: center;
+}
+header {
+  position: absolute;
+  top: max(26px, env(safe-area-inset-top));
+  left: 3vw;
+  right: 3vw;
+  justify-content: space-between;
+}
+.brand {
+  gap: 14px;
+  text-shadow: 0 2px 12px #020308be;
+}
+.brand svg {
+  color: var(--accent);
+  height: 35px;
+  width: 32px;
+  stroke-width: 1.6;
+}
+.brand b {
+  font-size: 21px;
+  letter-spacing: 5px;
+  font-weight: 600;
+}
+.brand span {
+  border-left: 1px solid #ffffff42;
+  color: #d7dfeb;
+  padding-left: 17px;
+  font-size: 14px;
+  letter-spacing: 0.15px;
+}
+.actions {
+  gap: 8px;
+}
+.icon {
+  padding: 0;
+  width: 42px;
+  flex-shrink: 0;
+}
+.actions .icon,
+#controls,
+.bar,
+#back,
+#magnify,
+#mute {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(30px);
+  box-shadow: 0 3px 16px #0002;
+}
+.actions .icon:hover,
+#back:hover,
+#mute:hover {
+  background: #303844;
+}
+#tour,
+#explore {
+  background: var(--fg);
+  color: #101218;
+}
+#tour svg {
+  width: 15px;
+}
+#tour:hover,
+#explore:hover,
+#play:hover {
+  background: var(--accent);
+}
+#modes,
+#magnify {
+  position: absolute;
+  top: 48%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: auto;
+}
+#modes {
+  left: 3vw;
+}
+.bar {
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 20px;
+  padding: 5px;
+}
+.bar button,
+#back {
+  height: 60px;
+  width: 65px;
+  flex-direction: column;
+  font-size: 11px;
+  gap: 6px;
+  color: #e7e9ec;
+  border-radius: 15px;
+}
+.bar button[aria-pressed='true'] {
+  color: var(--accent);
+  background: #caff801a;
+}
+#back {
+  width: 77px;
+}
+#magnify {
+  right: 3vw;
+  border-radius: 32px;
+  gap: 1px;
+  padding: 4px;
+}
+#magnify button {
+  padding: 0;
+  width: 42px;
+}
+#scale {
+  padding: 4px 0;
+  color: var(--fg);
+  font-size: 11px;
+}
+#panel {
+  position: absolute;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  width: min(892px, 92vw);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.readout {
+  font-size: 13px;
+  gap: 12px;
+  justify-content: center;
+  margin: 0 auto 15px;
+  letter-spacing: 0.08px;
+  text-shadow:
+    0 1px 4px #03050a,
+    0 1px 14px #000,
+    0 0 6px #000;
+}
+.dot {
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 100%;
+}
+#where {
+  font-weight: 500;
+}
+#tip {
+  color: #dae0ea;
+}
+#controls {
+  padding: 14px 16px 13px;
+  border-radius: 20px;
+  gap: 26px;
+  pointer-events: auto;
+}
+#play {
+  background: white;
+  color: #0c0e11;
+}
+#enter {
+  background: var(--accent);
+  color: #101514;
+  font-weight: 550;
+}
+#enter:hover {
+  background: #e4ffb8;
+}
+#enter svg {
+  height: 16px;
+}
+.rail {
+  flex: 1;
+  min-width: 0;
+}
+.rail > div {
+  justify-content: space-between;
+  font-size: 13px;
+}
+.rail em {
+  font-size: 11px;
+  font-style: normal;
+  font-family: ui-monospace, monospace;
+  color: var(--accent);
+  margin-right: 7px;
+}
+output {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #b6c0d0;
+  font-variant-numeric: tabular-nums;
+}
+input {
+  margin: 0;
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 23px;
+  background: none;
+  --pct: 0%;
+  touch-action: none;
+}
+input::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #e1e6ef var(--pct), #ffffff40 var(--pct));
+  height: 3px;
+  border-radius: 2px;
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  background: var(--fg);
+  box-shadow: 0 0 3px #0005;
+}
+input::-moz-range-track {
+  height: 3px;
+  background: linear-gradient(to right, #e1e6ef var(--pct), #ffffff40 var(--pct));
+  border-radius: 2px;
+}
+input::-moz-range-thumb {
+  border: 0;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--fg);
+}
+#world::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, #d9ff8d, #59cae8, #997cff, #fe8c9e, #facb8d);
+}
+#world::-moz-range-track {
+  background: linear-gradient(90deg, #d9ff8d, #59cae8, #997cff, #fe8c9e, #facb8d);
+}
+#cinema {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  gap: 20px;
+  padding: 55px 3vw max(23px, env(safe-area-inset-bottom));
+  background: linear-gradient(0deg, #01040ab0, transparent);
+  transition: opacity 0.35s;
+}
+#cinema.quiet {
+  pointer-events: none;
+  opacity: 0;
+}
+#cinema.quiet * {
+  pointer-events: none;
+}
+#stamp {
+  color: white;
+}
+body.inspect #hud {
+  background: linear-gradient(180deg, #0306118c, transparent 17%, transparent 74%, #040611a6);
+}
+@media (max-width: 840px) {
+  header {
+    top: max(16px, env(safe-area-inset-top));
+    left: 4vw;
+    right: 4vw;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand span {
+    display: none;
+  }
+  .brand b {
+    font-size: 16px;
+    letter-spacing: 3px;
+  }
+  .brand svg {
+    width: 25px;
+    height: 28px;
+  }
+  .actions {
+    gap: 5px;
+  }
+  button {
+    height: 36px;
+    font-size: 12px;
+    padding: 0 13px;
+  }
+  .icon {
+    width: 36px;
+  }
+  #controls {
+    gap: 16px;
+    padding: 11px 12px;
+    border-radius: 17px;
+  }
+  #panel {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: 94%;
+  }
+  #modes {
+    left: 2vw;
+  }
+  #magnify {
+    right: 2vw;
+  }
+  .bar button,
+  #back {
+    width: 53px;
+    height: 52px;
+    font-size: 10px;
+    gap: 4px;
+  }
+  #back {
+    width: 65px;
+  }
+  #magnify button {
+    width: 35px;
+  }
+  .rail > div {
+    font-size: 12px;
+  }
+}
+@media (max-width: 670px) and (orientation: portrait) {
+  #modes {
+    top: max(83px, calc(env(safe-area-inset-top) + 65px));
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+    gap: 6px;
+  }
+  .bar {
+    flex-direction: row;
+    padding: 4px;
+    border-radius: 30px;
+  }
+  .bar button,
+  #back {
+    font-size: 12px;
+    flex-direction: row;
+    gap: 6px;
+    width: auto;
+    height: 34px;
+    border-radius: 24px;
+    padding: 0 12px;
+  }
+  #back {
+    height: 44px;
+  }
+  #back svg {
+    display: none;
+  }
+  .bar svg {
+    width: 15px;
+  }
+  #controls {
+    display: grid;
+    grid-template-columns: 37px 1fr 1fr;
+    gap: 10px 13px;
+    padding: 15px;
+  }
+  #panel {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .readout {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    margin-bottom: 11px;
+  }
+  .dot {
+    display: none;
+  }
+  #play {
+    grid-area: 1/1;
+  }
+  .rail:nth-child(2) {
+    grid-column: 2/4;
+  }
+  .rail:nth-child(3) {
+    grid-column: 1/3;
+    margin-right: 6px;
+  }
+  .rail:nth-child(4) {
+    grid-column: 3/4;
+  }
+  #enter {
+    grid-column: 1/4;
+    height: 38px;
+    font-size: 13px;
+  }
+  #magnify {
+    top: auto;
+    bottom: max(26px, calc(env(safe-area-inset-bottom) + 10px));
+    transform: none;
+    right: calc(3vw + 12px);
+    flex-direction: row;
+    gap: 3px;
+    z-index: 1;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    color: #111;
+  }
+  #magnify button {
+    height: 34px;
+    width: 29px;
+  }
+  #scale {
+    color: #131911;
+  }
+  #enter {
+    justify-content: flex-start;
+    padding-left: 21px;
+  }
+  #cinema {
+    gap: 5px;
+  }
+  #mute,
+  #explore {
+    padding: 0 11px;
+  }
+  body:not(.cinema) canvas {
+    height: calc(100% - 134px);
+  }
+  #magnify {
+    background: #b9f267;
+    border-radius: 24px;
+    bottom: max(34px, calc(env(safe-area-inset-bottom) + 18px));
+    right: calc(3vw + 17px);
+    padding: 0 3px;
+  }
+  #magnify button {
+    height: 31px;
+  }
+  body.cinema canvas {
+    height: 100%;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  body:not(.cinema) canvas {
+    height: calc(100% - 27px);
+  }
+}
+@media (max-height: 600px) {
+  header {
+    top: 9px;
+    left: 12px;
+    right: 12px;
+  }
+  #panel {
+    bottom: 8px;
+    width: 96%;
+  }
+  #controls {
+    padding: 7px 12px 4px;
+    gap: 14px;
+  }
+  .readout {
+    display: none;
+  }
+  .rail > div {
+    font-size: 11px;
+  }
+  #controls button {
+    height: 33px;
+  }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  #modes {
+    top: 56px;
+  }
+  #magnify {
+    bottom: max(22px, calc(env(safe-area-inset-bottom) + 8px));
+  }
+}
+@media (max-width: 620px) and (orientation: landscape) {
+  .rail em {
+    display: none;
+  }
+  #enter {
+    font-size: 11px;
+    padding: 0 10px;
+  }
+  #enter svg {
+    display: none;
+  }
+  #controls {
+    gap: 9px;
+  }
+  output {
+    font-size: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .bar button {
+    padding: 0 7px;
+  }
+  .brand b {
+    font-size: 14px;
+  }
+  #full {
+    display: none;
+  }
+  .brand {
+    gap: 5px;
+  }
+}
+</style></head>
+<body>
+<canvas id="screen" tabindex="0" aria-label="The video cube. Drag to orbit or pan, click a face to zoom in and click a tile to inspect it."></canvas>
+<div id="load"><div><h1>PRISM</h1><div id="line"><i></i></div><p>Preparing the films</p></div></div>
+<div id="hud">
+<header>
+<div class="brand">
+<svg viewBox="0 0 36 40"><path d="M18 2 34 11 34 29 18 38 2 29 2 11Z M2 11 18 20 34 11 M18 20V38 M18 2 18 10 9 15 9 25 18 30 27 25 27 15 18 10 M9 25 18 20 27 25"/></svg>
+<b>PRISM</b>
+<span>5D video cube</span>
+</div>
+<div class="actions">
+<button class="icon" title="Reset (R)" id="home" aria-label="Reset cube"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg></button>
+<button class="icon" title="Full screen (F)" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+<button id="tour"><svg class="solid" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>Play film</button>
+</div></header>
+<div id="modes">
+<div class="bar">
+<button id="cube" aria-pressed="true" title="Orbit (1)"><svg viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Z M12 22V12l9-5m-9 5-9-5"/></svg>Cube</button>
+<button id="grid" title="Reveal the grid (2)"><svg viewBox="0 0 24 24"><path d="M3 3H21V21H3Z M9 3V21M15 3V21M3 9H21M3 15H21"/></svg>Mosaic</button>
+<button id="tile" title="Center on one movie (3)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m10 8 6 4-6 4z"/></svg>Tile</button></div>
+<button id="back" hidden><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h17"/></svg>Back</button>
+</div>
+<div id="magnify"><button id="plus" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><output id="scale">1×</output><button id="minus" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button></div>
+<div id="panel">
+<div class="readout"><span id="where">393,216 moving tiles</span><span class="dot"></span><span id="tip">Drag to orbit · Click a face to zoom</span></div>
+<div id="controls">
+<button class="icon" id="play" title="Play / pause (Space)" aria-label="Pause"><svg class="solid" viewBox="0 0 24 24"><path id="symbol" d="M5 4h5v16H5z M14 4h5v16h-5z"/></svg></button>
+<div class="rail"><div><label for="time"><em>T</em>Time</label><output for="time" id="timeOut"></output></div><input id="time" type="range" min="0" max="29" step=".001"></div>
+<div class="rail"><div><label for="world"><em>W</em>World</label><output for="world" id="wOut"></output></div><input id="world" type="range" min="0" max="8" step=".005"></div>
+<div class="rail"><div><label for="depth"><em>Z</em>Slice</label><output for="depth" id="zOut"></output></div><input id="depth" type="range" min="0" max="255" step="1"></div>
+<button id="enter" title="Open the selected tile as a new cube (Enter)">Enter tile<svg viewBox="0 0 24 24"><path d="M4 20 19 5M7 5h12v12"/></svg></button>
+</div>
+</div></div>
+<div id="cinema" hidden><button id="stop" class="icon" aria-label="Pause film"><svg class="solid" viewBox="0 0 24 24"><path id="symbol2" d="M5 4h5v16H5z M14 4h5v16h-5z"/></svg></button>
+<input id="seek" type="range" min="0" max="32" step=".01" aria-label="Film position"><output id="stamp">00:00</output><button id="mute">Mute</button><button id="explore">Explore</button></div>
+<audio id="sound" src="score.m4a" preload="metadata"></audio>
+<script src="app.js"></script></body></html>
+
+<!--
+MIT License
+
+Copyright (c) 2026 gokayfem
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->

@@ -1,0 +1,90 @@
+[
+  {
+    "model": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "integrated_multimodal_description:\n[Shot 1] Live-action, cinematic, an intimate head-on wildlife close-up. A Bengal tiger wades steadily toward the tracking camera through a deep green rainforest pool. Its entire broad orange face fills most of the square, eyes level, tack-sharp black stripes, wet white whiskers, both ears in frame. Each step makes a bow wave. Droplets shake off the fur as it turns its eyes slightly left. Amber sidelight cuts through blue-green shade. Dark clean background.\n[Shot 2] At 00:04.000, hard cut to a giant iridescent blue morpho butterfly on a curled lime fern against luminous emerald jungle bokeh. Frontal macro view, the single butterfly opens and folds its brilliant cobalt wings twice, tiny beads of water roll off. Matte black wing edges and electric blue scales, strong readable silhouette. Keep the entire insect large, centered and in focus. Two separate full-frame shots, rich natural colors, photoreal wildlife documentary, no titles, no lettering or borders.\noverall_soundscape: Rainforest rainfall, slow heavy wading splashes, then soft leaves.\nnon_diegetic_music: N/A",
+      "resolution": "768P",
+      "aspect_ratio": "1:1",
+      "duration": 8,
+      "prompt_expansion_mode": "disabled",
+      "seed": 32099
+    }
+  },
+  {
+    "model": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "integrated_multimodal_description:\n[Shot 1] Live-action, cinematic, a moon jellyfish suspended in a cobalt ocean, filmed from slightly below. One luminous translucent peach and blush-pink bell almost fills the frame, an intricately frilled white skirt and long crimson filaments below. With each contraction the bell shrinks and expands visibly, trailing tentacles twist like silk. The underwater camera follows the pulsing animal to keep it centered. Ink-blue negative space, slanting silver sunbeams and a few drifting bubbles.\n[Shot 2] At 00:04.000, hard cut to a scarlet long-finned betta fish in profile, very close, unfurling huge ruffled blood-red fins against a pure midnight blue backdrop. The camera floats alongside as the fish makes an elegant half-turn and flares its fins like flags. Turquoise scales catch the light, clean edges. Large centered composition with the whole animal in view. Two separate full-frame shots, rich natural colors, photoreal wildlife documentary, no titles, no lettering or borders.\noverall_soundscape: Low underwater rumble, delicate bubbles and swishes.\nnon_diegetic_music: N/A",
+      "resolution": "768P",
+      "aspect_ratio": "1:1",
+      "duration": 8,
+      "prompt_expansion_mode": "disabled",
+      "seed": 32394
+    }
+  },
+  {
+    "model": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "integrated_multimodal_description:\n[Shot 1] Live-action, cinematic, a white stallion galloping across a shallow black beach at sunset. Low three-quarter side shot, tracking smoothly alongside, one horse only. The whole luminous horse fills the square from ears to hooves, mane whipping in slow motion, gallop unmistakable. Each hoof sprays water in a shining golden fan. Backlit amber horizon against distant violet-black cliffs. Keep the riderless horse centered.\n[Shot 2] At 00:04.000, hard cut to an eagle owl flying directly toward the lens, both golden eyes locked to camera. Its huge striped cream and brown wings sweep up and then down in measured powerful wingbeats. Slow-motion wildlife photography. The camera retreats ahead of the owl, keeping the round face sharp and centered against a cool dark pine forest with copper sunlight filtering through the mist. Two separate full-frame shots, rich natural colors, photoreal wildlife documentary, no titles, no lettering or borders.\noverall_soundscape: Hoofbeats through shallow water, then rushing air and soft wings.\nnon_diegetic_music: N/A",
+      "resolution": "768P",
+      "aspect_ratio": "1:1",
+      "duration": 8,
+      "prompt_expansion_mode": "disabled",
+      "seed": 32689
+    }
+  },
+  {
+    "model": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "integrated_multimodal_description:\n[Shot 1] Live-action, cinematic, an immense vermilion sun rising behind a towering snowcapped mountain peak, symmetrical square composition. Aerial telephoto timelapse from above a sea of cloud. Dark triangular mountain silhouette framed by a huge red sun disc, snowy ridges turning gold, thick turbulent white clouds visibly pouring over foreground foothills, traveling shadows. Deep saturated orange sky. Locked camera.\n[Shot 2] At 00:04.000, hard cut to a curling turquoise ocean wave shot from water level looking straight down a luminous hollow barrel. The crest folds from upper right to the center, foam pours along the diagonal lip as the camera surfs steadily toward a round golden opening. Strong graphic spiral with deep inky shadows, translucent emerald highlights, white crest, airborne salt spray. Two separate full-frame shots, rich natural colors, photoreal wildlife documentary, no titles, no lettering or borders.\noverall_soundscape: Low winds above clouds, then a roaring breaking wave.\nnon_diegetic_music: N/A",
+      "resolution": "768P",
+      "aspect_ratio": "1:1",
+      "duration": 8,
+      "prompt_expansion_mode": "disabled",
+      "seed": 32984
+    }
+  },
+  {
+    "model": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "integrated_multimodal_description:\n[Shot 1] Live-action, cinematic, a brilliant yellow and black toucan with a huge sunset orange beak on a dark jungle branch turning toward camera in profile. Green canopy bokeh, a golden stripe of sun across the beak. Each shot in this nature documentary montage has a distinct large subject, square centered framing, naturalistic movement, stunning fine detail and rich color.\n[Shot 2] At 00:03.000, hard cut to a jewel green tree frog with giant orange-red eyes and orange toes climbing a glossy leaf, strong central macro portrait in rainfall.\n[Shot 3] At 00:06.000, hard cut to a magnificent scarlet macaw in flight gliding through rainforest mist, brilliant blue and red wings beating toward camera, emerald canopy behind.\n[Shot 4] At 00:09.000, hard cut to an emerald hummingbird hovering at a vivid purple flower, cinematic macro high speed photography with wings visibly beating. Four distinct full-screen shots, no text or titles.\noverall_soundscape: Gentle natural environmental sound.\nnon_diegetic_music: N/A",
+      "resolution": "768P",
+      "aspect_ratio": "1:1",
+      "duration": 12,
+      "prompt_expansion_mode": "disabled",
+      "seed": 91741
+    }
+  },
+  {
+    "model": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "integrated_multimodal_description:\n[Shot 1] Live-action, cinematic, a giant black and white orca breaching sharply out of a grey Arctic sea in bright sunlight, spray flying off its back. Each shot in this nature documentary montage has a distinct large subject, square centered framing, naturalistic movement, stunning fine detail and rich color.\n[Shot 2] At 00:03.000, hard cut to a sea turtle swimming head on towards the lens over luminous aquamarine coral, shell and flippers fully visible.\n[Shot 3] At 00:06.000, hard cut to a tiny orange white and black clownfish weaving diagonally through a pale pink sea anemone, underwater macro.\n[Shot 4] At 00:09.000, hard cut to a silver manta ray gliding overhead, outstretched wings silhouetted against turquoise sunbeams in clear blue water. Four distinct full-screen shots, no text or titles.\noverall_soundscape: Gentle natural environmental sound.\nnon_diegetic_music: N/A",
+      "resolution": "768P",
+      "aspect_ratio": "1:1",
+      "duration": 12,
+      "prompt_expansion_mode": "disabled",
+      "seed": 91758
+    }
+  },
+  {
+    "model": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "integrated_multimodal_description:\n[Shot 1] Live-action, cinematic, a very close portrait of a white arctic wolf, turning to face the lens. Bright alert golden eyes, windblown fur and drifting snow, deep charcoal pine forest behind. Each shot in this nature documentary montage has a distinct large subject, square centered framing, naturalistic movement, stunning fine detail and rich color.\n[Shot 2] At 00:03.000, hard cut to one magnificent antlered elk with full rack on a foggy hillside arching its head, a plume of breath, pale sunrise sky.\n[Shot 3] At 00:06.000, hard cut to a close portrait of a red fox trotting through white snow, vivid orange fur ruffled by wind, snowflakes in backlight.\n[Shot 4] At 00:09.000, hard cut to a giant brown bear striding toward camera across a rushing river, catching the warm morning light, silver spray. Four distinct full-screen shots, no text or titles.\noverall_soundscape: Gentle natural environmental sound.\nnon_diegetic_music: N/A",
+      "resolution": "768P",
+      "aspect_ratio": "1:1",
+      "duration": 12,
+      "prompt_expansion_mode": "disabled",
+      "seed": 91775
+    }
+  },
+  {
+    "model": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "integrated_multimodal_description:\n[Shot 1] Live-action, cinematic, a massive volcanic eruption at night, orange lava fountains spraying up from the dark mountain crater and glowing trails of hot rock falling through smoke. Each shot in this nature documentary montage has a distinct large subject, square centered framing, naturalistic movement, stunning fine detail and rich color.\n[Shot 2] At 00:03.000, hard cut to a timelapse of emerald green curtains of aurora borealis whipping across a clear indigo night sky above distant snowcapped mountains.\n[Shot 3] At 00:06.000, hard cut to aerial drone banking low over curved sand dunes of intense saffron orange in the desert with long indigo shadows, dramatic lines.\n[Shot 4] At 00:09.000, hard cut to a majestic waterfall tumbling over black basalt cliffs into a turquoise river amid rich green rainforest, drone approaches the fall. Four distinct full-screen shots, no text or titles.\noverall_soundscape: Gentle natural environmental sound.\nnon_diegetic_music: N/A",
+      "resolution": "768P",
+      "aspect_ratio": "1:1",
+      "duration": 12,
+      "prompt_expansion_mode": "disabled",
+      "seed": 91792
+    }
+  }
+]

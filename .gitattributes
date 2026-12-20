@@ -1,2 +1,4 @@
 docs/viewer.js linguist-generated=true -diff
 docs/index.html linguist-generated=true
+docs/cube/app.js linguist-generated=true -diff
+docs/cube/index.html linguist-generated=true

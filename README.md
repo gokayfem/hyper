@@ -1,5 +1,7 @@
 # HYPER
 
+**New experiment** · [Prism, the 5D video cube](https://gokayfem.github.io/hyper/cube/) · [Source and instructions](cube/)
+
 [**Open the interactive film**](https://gokayfem.github.io/hyper/) · [1080p with titles](https://github.com/gokayfem/hyper/releases/download/v1.0.0/Hyper-Film.mp4) · [Clean 4K film](https://github.com/gokayfem/hyper/releases/download/v1.0.0/Hyper-4K.mp4) · [Offline viewer](https://github.com/gokayfem/hyper/releases/download/v1.0.0/Hyper.html)
 
 [![A dancer in red silk silhouetted against the sunlit opening of a flooded museum](docs/poster.jpg)](https://gokayfem.github.io/hyper/)

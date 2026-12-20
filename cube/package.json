@@ -1,0 +1,25 @@
+{
+  "name": "prism-video-cube",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "An interactive 256 × 256 video mosaic on every face of a WebGL cube.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gokayfem/hyper.git",
+    "directory": "cube"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node tools/check.mjs && node build.cjs && node tools/test.cjs",
+    "film": "node build.cjs && SHUTTER=1 WIDTH=3840 OUT=cache/frames node tools/render.cjs 1536 && bash tools/master.sh && node build.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}
