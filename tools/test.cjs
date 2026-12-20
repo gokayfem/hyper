@@ -69,7 +69,14 @@ const { chromium } = require('playwright-core'),
         assert.equal(await p.locator('#extra').inputValue(), '0.65')
       }
       await p.locator('#tour').click()
-      await p.waitForTimeout(370)
+      await p.waitForFunction(
+        () => {
+          const track = document.getElementById('music')
+          return track.currentTime > 0.08 && !track.paused
+        },
+        null,
+        { timeout: 15000 },
+      )
       const audio = await p
         .locator('#music')
         .evaluate((a) => ({ time: a.currentTime, playing: !a.paused }))
