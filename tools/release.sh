@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+python3 tools/titles.py | ffmpeg -nostdin -hide_banner -loglevel error -y -f rawvideo -vcodec rawvideo -pix_fmt bgr24 -s:v 1920x1080 -framerate 24 -i pipe:0 -i cache/score.m4a -i cache/cover.jpg -map 0:v -map 1:a -map 2:v -filter:v:0 'scale=1920:1080:in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p' -colorspace:v:0 bt709 -color_primaries:v:0 bt709 -color_trc:v:0 bt709 -c:v:0 libx264 -preset:v:0 fast -threads:v:0 6 -crf:v:0 16 -g:v:0 48 -c:v:1 copy -disposition:v:1 attached_pic -c:a copy -movflags +faststart -metadata title="HYPER | Five dimensions" -metadata comment="Explore at https://gokayfem.github.io/hyper/" output/Hyper-Film.mp4

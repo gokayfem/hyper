@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HYPER — Five dimensions</title>
+<meta name="description" content="An interactive shader film. Orbit a frozen splash, reverse time in half the room, and slide between six versions of a flooded museum.">
+<meta property="og:title" content="HYPER — Five dimensions">
+<meta property="og:image" content="https://gokayfem.github.io/hyper/poster.jpg">
+<meta name="theme-color" content="#100e0c">
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style></head>
+<body>
+<canvas id="stage" aria-label="A dancer in a flooded museum. Drag to orbit, pinch or scroll to zoom, and shift-drag to move the camera." tabindex="0"></canvas>
+<div id="loading"><span>H Y P E R</span><small id="status">Opening the museum</small></div>
+<div id="shell">
+<header>
+ <a class="brand" href="https://github.com/gokayfem/hyper" target="_blank" rel="noopener" aria-label="HYPER on GitHub"><svg viewBox="0 0 40 40" width="39" height="39"><g transform="translate(20 20) rotate(30)" stroke-width="1.4"><circle r="17"/><ellipse rx="12" ry="17"/><ellipse rx="5" ry="17"/><path d="M-17 0H17"/></g></svg>HYPER</a>
+ <div class="actions">
+  <button id="reset" class="icon" aria-label="Reset view" title="Reset view (R)"><svg><path d="M4 10a8.2 8.2 0 1 1 1 6M4 4v6h6"/></svg></button>
+  <button id="full" class="icon" aria-label="Full screen" title="Full screen (F)"><svg><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+  <button id="tour"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3l16 9-16 9z"/></svg>Play film</button>
+ </div>
+</header>
+<main id="panel">
+ <p id="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Shift-drag to pan</p>
+ <nav aria-label="Experiments">
+  <button data-mode="0" aria-pressed="true">Scene</button><button data-mode="1">Time slice</button><button data-mode="2">Mix worlds</button><button data-mode="3">Time volume</button>
+ </nav>
+ <div class="secondary" id="option" hidden>
+  <label for="extra" id="extraLabel">Slice position</label><input id="extra" type="range" min="0" max="1" step=".001"><output id="extraVal" for="extra"></output>
+ </div>
+ <div class="desk">
+  <div class="control" id="time">
+   <button id="run" class="icon" title="Play / pause (Space)" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="playIcon" fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+   <div class="track"><div class="labels"><label for="clock"><i>T</i> Time</label><output id="stamp" for="clock">05.08 s</output></div>
+    <input type="range" id="clock" min="0" max="10" step=".001" value="5.08">
+   </div>
+   <button class="icon" id="direction" aria-label="Reverse time" title="Reverse time"><svg><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg></button>
+  </div>
+  <div class="control" id="world">
+   <div class="track"><div class="labels"><label for="reality"><i>W</i> Reality</label><output for="reality" id="place">Travertine</output></div>
+    <input type="range" id="reality" min="0" max="5" step=".001" value="0">
+    <div class="marks" aria-label="Choose a world"></div>
+   </div>
+  </div>
+ </div>
+</main>
+<div id="theater" hidden>
+ <button class="icon" id="pauseFilm" aria-label="Pause sequence"><svg viewBox="0 0 24 24"><path id="playFilmIcon" fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+ <input id="seek" type="range" min="0" max="36" step=".01" value="0" aria-label="Film timeline">
+ <output id="position">00:00</output><button id="sound">Mute</button><button id="exit">Explore</button>
+</div></div>
+<audio id="music" src="SCORE_URL" preload="none"></audio>
+<script>/*CODE*/</script></body></html>

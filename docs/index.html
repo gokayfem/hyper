@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HYPER — Five dimensions</title>
+<meta name="description" content="An interactive shader film. Orbit a frozen splash, reverse time in half the room, and slide between six versions of a flooded museum.">
+<meta property="og:title" content="HYPER — Five dimensions">
+<meta property="og:image" content="https://gokayfem.github.io/hyper/poster.jpg">
+<meta name="theme-color" content="#100e0c">
+<link rel="icon" href="data:,">
+<style>* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  color-scheme: dark;
+  --ivory: #fff9ee;
+  --amber: #ffda9b;
+  --deep: #141619;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #110f10;
+  color: var(--ivory);
+  font-family: 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: #171512 url(poster.jpg) center center/cover no-repeat;
+}
+canvas,
+#shell,
+#loading {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+canvas {
+  cursor: grab;
+  touch-action: none;
+}
+canvas:active {
+  cursor: grabbing;
+}
+#loading {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 14px;
+  z-index: 3;
+  font-size: 22px;
+  letter-spacing: 6px;
+  background: #08060480;
+  backdrop-filter: blur(14px);
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+#loading small {
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  line-height: 1.6;
+  max-width: 320px;
+  margin: auto;
+}
+#loading a {
+  color: var(--amber);
+  pointer-events: auto;
+}
+#loading.done {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s,
+    visibility 0s 0.4s;
+}
+#shell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 9, 0.47),
+    transparent 17%,
+    transparent 62%,
+    rgba(5, 5, 8, 0.77)
+  );
+}
+header,
+.actions,
+.brand,
+button,
+nav,
+.desk,
+.control,
+.labels,
+.secondary,
+#theater,
+.marks {
+  display: flex;
+  align-items: center;
+}
+header {
+  padding: max(24px, env(safe-area-inset-top)) 3.3vw 0;
+  justify-content: space-between;
+}
+.brand {
+  color: inherit;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 7px;
+  gap: 13px;
+  pointer-events: auto;
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.actions {
+  gap: 9px;
+}
+button,
+input {
+  pointer-events: auto;
+  cursor: pointer;
+  font: inherit;
+}
+button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  white-space: nowrap;
+  justify-content: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+  padding: 0;
+  font-weight: 500;
+}
+button:hover {
+  background: #ffffff20;
+}
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+}
+button svg {
+  width: 21px;
+  height: 21px;
+}
+button.icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.actions button.icon,
+#tour,
+nav,
+#exit,
+#sound {
+  background: #15141454;
+  border: 1px solid #ffffff3f;
+  backdrop-filter: blur(16px);
+}
+.actions button.icon:hover,
+#tour:hover,
+#sound:hover,
+#exit:hover {
+  background: #ffffff32;
+}
+#tour,
+#exit,
+#sound {
+  height: 42px;
+  gap: 8px;
+  padding: 0 20px;
+  border-radius: 32px;
+  font-size: 14px;
+}
+#tour svg {
+  width: 14px;
+}
+#panel {
+  width: min(910px, 91%);
+  margin: 0 auto max(30px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 17px;
+}
+#hint {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  text-shadow:
+    0 1px 5px #111,
+    0 0 15px #000;
+  color: #fffcf2e8;
+  letter-spacing: 0.2px;
+  transition: opacity 0.4s;
+}
+nav {
+  padding: 4px;
+  gap: 2px;
+  border-radius: 28px;
+  background: #0c0e10a6;
+  pointer-events: auto;
+}
+nav button {
+  font-size: 13px;
+  padding: 0 19px;
+  height: 35px;
+  border-radius: 28px;
+}
+nav button[aria-pressed='true'] {
+  background: var(--ivory);
+  color: #161616;
+}
+.desk {
+  width: 100%;
+  gap: 6%;
+  padding: 19px 29px;
+  border-radius: 18px;
+  border: 1px solid #ffffff32;
+  background: #090a0eb0;
+  backdrop-filter: blur(25px);
+  pointer-events: auto;
+  box-shadow: 0 6px 30px #0002;
+}
+.control {
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+#world {
+  flex: 0.91;
+}
+#time {
+  position: relative;
+}
+#time:after {
+  content: '';
+  position: absolute;
+  height: 36px;
+  width: 1px;
+  background: #ffffff36;
+  right: -6%;
+}
+#run {
+  background: var(--ivory);
+  color: #110e0d;
+  width: 43px;
+  height: 43px;
+}
+#run:hover {
+  background: var(--amber);
+}
+#direction {
+  border: 1px solid #ffffff35;
+}
+#direction svg {
+  width: 19px;
+  height: 19px;
+}
+#direction[aria-pressed='true'] {
+  color: var(--amber);
+  background: #ffd88a21;
+}
+.track {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+.labels {
+  justify-content: space-between;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 500;
+}
+i {
+  font-size: 15px;
+  margin-right: 6px;
+  color: var(--amber);
+  font-family: Georgia, serif;
+}
+output {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#stamp,
+#position {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+}
+input {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: 25px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  touch-action: none;
+  --pct: 0%;
+}
+input::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, var(--ivory) var(--pct), #ffffff48 var(--pct));
+  height: 3px;
+  border-radius: 3px;
+}
+input::-moz-range-track {
+  background: linear-gradient(90deg, var(--ivory) var(--pct), #ffffff48 var(--pct));
+  height: 3px;
+  border-radius: 3px;
+}
+input::-webkit-slider-thumb {
+  height: 14px;
+  width: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 50%;
+  background: white;
+  margin-top: -5px;
+  box-shadow: 0 1px 5px #0007;
+}
+input::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background: white;
+  border: none;
+  box-shadow: 0 1px 5px #0007;
+}
+#reality::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, #ffc974, #cd694d, #8cdfff, #96bd65, #3ea4ff, #d594ff);
+  height: 4px;
+}
+#reality::-moz-range-track {
+  background: linear-gradient(90deg, #ffc974, #cd694d, #8cdfff, #96bd65, #3ea4ff, #d594ff);
+  height: 4px;
+}
+.marks {
+  position: absolute;
+  bottom: -15px;
+  left: -4px;
+  right: -4px;
+  justify-content: space-between;
+}
+.marks button {
+  width: 22px;
+  height: 21px;
+  border-radius: 6px;
+}
+.marks button:after {
+  content: '';
+  width: 2px;
+  height: 5px;
+  border-radius: 2px;
+  background: #fffd;
+}
+.secondary {
+  gap: 10px;
+  pointer-events: auto;
+  width: min(400px, 100%);
+  padding: 5px 17px;
+  font-size: 12px;
+  background: #090a0ea3;
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  border: 1px solid #ffffff21;
+}
+.secondary label {
+  white-space: nowrap;
+}
+.secondary output {
+  min-width: 49px;
+  text-align: right;
+  font-size: 12px;
+}
+#theater {
+  padding: 0 3.4vw max(26px, env(safe-area-inset-bottom));
+  gap: 18px;
+  transition: opacity 0.3s;
+}
+#theater.quiet {
+  opacity: 0;
+}
+#theater.quiet * {
+  pointer-events: none;
+}
+body.cinema header {
+  visibility: hidden;
+}
+body.cinema #shell {
+  background: none;
+}
+body.cinema canvas {
+  cursor: default;
+}
+#theater {
+  background: linear-gradient(0deg, #08080a9e, transparent);
+  padding-top: 55px;
+}
+#exit {
+  background: var(--ivory);
+  color: #111;
+}
+#exit:hover {
+  background: var(--amber);
+}
+@media (max-width: 730px) {
+  header {
+    padding: max(15px, env(safe-area-inset-top)) 4vw 0;
+  }
+  .brand {
+    font-size: 15px;
+    gap: 7px;
+    letter-spacing: 4px;
+  }
+  .brand svg {
+    width: 29px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  button.icon,
+  #tour,
+  #exit,
+  #sound {
+    height: 35px;
+    font-size: 12px;
+  }
+  button.icon {
+    width: 35px;
+  }
+  #tour,
+  #exit,
+  #sound {
+    padding: 0 12px;
+    gap: 4px;
+  }
+  .actions svg {
+    width: 17px;
+    height: 17px;
+  }
+  #panel {
+    width: 94%;
+    margin-bottom: max(14px, env(safe-area-inset-bottom));
+    gap: 9px;
+  }
+  #hint {
+    font-size: 11px;
+    text-align: center;
+    letter-spacing: 0;
+  }
+  nav {
+    width: 100%;
+  }
+  nav button {
+    flex: 1;
+    font-size: 12px;
+    padding: 0 8px;
+    height: 33px;
+  }
+  .desk {
+    padding: 12px 18px 17px;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .control,
+  #world {
+    flex: 1 1 100%;
+    gap: 10px;
+  }
+  #run {
+    width: 36px;
+    height: 36px;
+  }
+  #time:after {
+    display: none;
+  }
+  .labels,
+  output {
+    font-size: 12px;
+  }
+  #stamp {
+    font-size: 11px;
+  }
+  #theater {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  #position {
+    font-size: 10px;
+  }
+  #playIcon {
+    transform: scale(0.9);
+    transform-origin: center;
+  }
+}
+@media (max-width: 370px) {
+  nav button {
+    font-size: 11px;
+    padding: 0 4px;
+  }
+  #full {
+    display: none;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  .labels,
+  output {
+    font-size: 11px;
+  }
+}
+@media (max-height: 620px) {
+  #hint {
+    display: none;
+  }
+  #panel {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .desk {
+    gap: 4%;
+    padding: 8px 18px 15px;
+    flex-wrap: nowrap;
+  }
+  .control,
+  #world {
+    flex: 1 1 0;
+  }
+  .secondary {
+    position: absolute;
+    top: 10px;
+    width: 245px;
+  }
+  #time:after {
+    display: none;
+  }
+  header {
+    padding: 10px 3vw 0;
+  }
+  nav {
+    width: auto;
+  }
+  nav button {
+    height: 28px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  #run,
+  #direction {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-height: 440px) and (max-width: 690px) {
+  .secondary {
+    position: static;
+  }
+  #full {
+    display: none;
+  }
+  .desk {
+    gap: 6%;
+  }
+  #direction {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style></head>
+<body>
+<canvas id="stage" aria-label="A dancer in a flooded museum. Drag to orbit, pinch or scroll to zoom, and shift-drag to move the camera." tabindex="0"></canvas>
+<div id="loading"><span>H Y P E R</span><small id="status">Opening the museum</small></div>
+<div id="shell">
+<header>
+ <a class="brand" href="https://github.com/gokayfem/hyper" target="_blank" rel="noopener" aria-label="HYPER on GitHub"><svg viewBox="0 0 40 40" width="39" height="39"><g transform="translate(20 20) rotate(30)" stroke-width="1.4"><circle r="17"/><ellipse rx="12" ry="17"/><ellipse rx="5" ry="17"/><path d="M-17 0H17"/></g></svg>HYPER</a>
+ <div class="actions">
+  <button id="reset" class="icon" aria-label="Reset view" title="Reset view (R)"><svg><path d="M4 10a8.2 8.2 0 1 1 1 6M4 4v6h6"/></svg></button>
+  <button id="full" class="icon" aria-label="Full screen" title="Full screen (F)"><svg><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+  <button id="tour"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3l16 9-16 9z"/></svg>Play film</button>
+ </div>
+</header>
+<main id="panel">
+ <p id="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Shift-drag to pan</p>
+ <nav aria-label="Experiments">
+  <button data-mode="0" aria-pressed="true">Scene</button><button data-mode="1">Time slice</button><button data-mode="2">Mix worlds</button><button data-mode="3">Time volume</button>
+ </nav>
+ <div class="secondary" id="option" hidden>
+  <label for="extra" id="extraLabel">Slice position</label><input id="extra" type="range" min="0" max="1" step=".001"><output id="extraVal" for="extra"></output>
+ </div>
+ <div class="desk">
+  <div class="control" id="time">
+   <button id="run" class="icon" title="Play / pause (Space)" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="playIcon" fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+   <div class="track"><div class="labels"><label for="clock"><i>T</i> Time</label><output id="stamp" for="clock">05.08 s</output></div>
+    <input type="range" id="clock" min="0" max="10" step=".001" value="5.08">
+   </div>
+   <button class="icon" id="direction" aria-label="Reverse time" title="Reverse time"><svg><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg></button>
+  </div>
+  <div class="control" id="world">
+   <div class="track"><div class="labels"><label for="reality"><i>W</i> Reality</label><output for="reality" id="place">Travertine</output></div>
+    <input type="range" id="reality" min="0" max="5" step=".001" value="0">
+    <div class="marks" aria-label="Choose a world"></div>
+   </div>
+  </div>
+ </div>
+</main>
+<div id="theater" hidden>
+ <button class="icon" id="pauseFilm" aria-label="Pause sequence"><svg viewBox="0 0 24 24"><path id="playFilmIcon" fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+ <input id="seek" type="range" min="0" max="36" step=".01" value="0" aria-label="Film timeline">
+ <output id="position">00:00</output><button id="sound">Mute</button><button id="exit">Explore</button>
+</div></div>
+<audio id="music" src="assets/sound.m4a" preload="none"></audio>
+<script src="viewer.js"></script></body></html>
+
+<!--
+MIT License
+
+Copyright (c) 2026 gokayfem
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+MIT License
+
+Copyright (c) 2026 gokayfem
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MIT License
+
+Copyright (c) 2026 Kevin Ngo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+MIT License
+
+Copyright (c) 2026 gokayfem
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+# HYPER credits
+
+HYPER is an original interactive scene by gokayfem. Its code, procedural museum, animation edits, synthesized music and art direction use the MIT license. Component notices follow.
+
+- The rig, hand-keyed turn and skinned model are adapted from [Relevé](https://github.com/gokayfem/releve). The new stride, silk, water and viewpoints are authored for this film. The original turn was interpreted by hand from [Gustavo Fring’s filmed ballet](https://www.pexels.com/video/graceful-ballerina-dancing-5897369/). No source footage is embedded. Hidden joints and depth were artist estimates.
+- [Kevin Ngo’s Nightglass Kestrel](https://github.com/kevintngo/nightglass-kestrel) supplies the pose and playback framework. Its MIT notice is in src/kestrel/LICENSE.
+- [Shader Skills](https://github.com/gokayfem/shader-skills) supplies GPU helpers for Gaussian covariance projection, water, color, hashing, tone mapping and dithering. See src/lib/LICENSE.
+- [Caldera](https://github.com/gokayfem/caldera) supplies the reduced surface textures. See data/CALDERA-LICENSE.
+- [Three.js](https://github.com/mrdoob/three.js) hosts the WebGL renderer. See src/lib/Three-LICENSE.txt.
+- The geometry in src/model.bin and the joints in src/bind.json derive from [MakeHuman data](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data). The base mesh, target, default rig and skin weights are marked [CC0](https://creativecommons.org/publicdomain/zero/1.0/) by the contributors, including Data Collection AB, Joel Palmius and Jonas Hauquier, with earlier work by Manuel Bastioni.
+
+-->
