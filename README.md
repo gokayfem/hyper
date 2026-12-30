@@ -62,3 +62,25 @@ The film task writes 864 frames at 3840 × 2160, a synthesized score and two mas
 ## Credits
 
 Built with [shader-skills](https://github.com/gokayfem/shader-skills), [Caldera](https://github.com/gokayfem/caldera), [Relevé](https://github.com/gokayfem/releve), [Nightglass Kestrel](https://github.com/kevintngo/nightglass-kestrel) and Three.js. See [credits and data provenance](CREDITS.md) and the [MIT license](LICENSE).
+
+## Citation
+
+If you use this repository in your work, please cite it using the BibTeX below or the [citation metadata](CITATION.cff). Please also cite any third-party work you use.
+
+Repository maintained by [Gökay Aydoğan](https://www.researchgate.net/profile/Goekay-Aydogan-2) at [fal.ai](https://fal.ai) ([ORCID](https://orcid.org/0000-0002-2343-9433) · [gokay@fal.ai](mailto:gokay@fal.ai)).
+
+<details>
+<summary>📚 <i>BibTeX</i></summary>
+
+```bibtex
+@misc{aydogan2026hyper,
+  author       = {Gökay Aydoğan},
+  title        = {{HYPER}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/gokayfem/hyper}},
+  note         = {GitHub repository, fal.ai},
+  url          = {https://github.com/gokayfem/hyper}
+}
+```
+
+</details>
